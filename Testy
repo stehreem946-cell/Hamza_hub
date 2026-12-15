@@ -240,7 +240,7 @@ loadConn = RunService.RenderStepped:Connect(function(dt)
 		item.dot.Position = UDim2.new(0, cx + math.cos(a) * item.rx, 0, cy + math.sin(a) * item.ry)
 	end
 end)
---// PART 2: MainUI, Tabs & 3D Pulsar / Royal Crown Engine
+--// PART 2: MainUI, Tabs & 3D Pulsar Aura Rig Builder
 local BG_DARK = Color3.fromRGB(9, 15, 26)
 local BG_TOP = Color3.fromRGB(15, 26, 44)
 local BG_SIDEBAR = Color3.fromRGB(12, 20, 35)
@@ -571,7 +571,7 @@ local function createAuraRigForPlayer(plr)
 
 	auraRigs[key] = { plr = plr, char = plr.Character, model = model, hrp = hrp, blackCore = blackCore, photonInner = photonInner, photonOuter = photonOuter, rings = rings, satellites = satellites, groundDiscInner = groundDiscInner, groundDiscOuter = groundDiscOuter, groundLight = groundLight }
 end
-
+--// PART 3: 3D Pulsar Aura Render Loop & Crown Sync Helpers
 local function startAuraLoopIfNeeded()
 	if auraRenderConn then return end
 	auraRenderConn = RunService.RenderStepped:Connect(function()
@@ -646,7 +646,7 @@ local function startAuraLoopIfNeeded()
 		end
 	end)
 end
---// PART 3: Crown Builder, AURA Page Controls & 8s Arrow Loading Trigger
+
 local crownSyncFolder = ReplicatedStorage:FindFirstChild("HamzaHubCrownedUsers")
 if not crownSyncFolder then crownSyncFolder = Instance.new("Folder") crownSyncFolder.Name = "HamzaHubCrownedUsers" crownSyncFolder.Parent = ReplicatedStorage end
 local syncedCrownRigs = {}
@@ -693,7 +693,7 @@ local function ensureCrownFoldersHealthy()
 		crownSyncFolder.Parent = ReplicatedStorage
 	end
 end
-
+--// PART 4: Detailed 3D Royal Crown Rig, Controllers & AURA Controls
 local function buildDetailedCrownRig(parentModel, scaleMult, speedMult, heightOffset, includeCap, lightBrightness)
 	local goldDeep, goldRich, goldHighlight = Color3.fromRGB(158, 92, 8), Color3.fromRGB(255, 198, 42), Color3.fromRGB(255, 252, 200)
 	local velvetCrimson, velvetShadow = Color3.fromRGB(115, 4, 22), Color3.fromRGB(68, 2, 14)
@@ -923,94 +923,31 @@ do
 		auraToggleBtn.BackgroundColor3 = auraState.enabled and RED_ACCENT or BG_INPUT
 		auraToggleBtn.TextColor3 = auraState.enabled and Color3.new(1, 1, 1) or TEXT_MUTED
 	end
-		onTap(auraToggleBtn, function()
-		setAuraEnabled(not auraState.enabled)
-		syncAuraToggleButton()
-	end)
+	onTap(auraToggleBtn, function() setAuraEnabled(not auraState.enabled) syncAuraToggleButton() end)
 
 	local function makeAuraStepperCard(parent, yPos, titleText, subText, minVal, maxVal, getVal, setVal)
-		local card = make("Frame", {
-			Size = UDim2.new(1, -12, 0, 52),
-			Position = UDim2.fromOffset(6, yPos),
-			BackgroundColor3 = BG_PANEL,
-			BorderSizePixel = 0,
-			ZIndex = 33,
-		}, parent)
+		local card = make("Frame", { Size = UDim2.new(1, -12, 0, 52), Position = UDim2.fromOffset(6, yPos), BackgroundColor3 = BG_PANEL, BorderSizePixel = 0, ZIndex = 33 }, parent)
 		round(card, 8)
-
-		make("TextLabel", {
-			Size = UDim2.new(0.56, -10, 0, 17),
-			Position = UDim2.fromOffset(10, 5),
-			BackgroundTransparency = 1,
-			Text = titleText,
-			TextXAlignment = Enum.TextXAlignment.Left,
-			Font = Enum.Font.GothamBold,
-			TextSize = 11,
-			TextColor3 = TEXT_LIGHT,
-			ZIndex = 34,
-		}, card)
-
-		make("TextLabel", {
-			Size = UDim2.new(0.56, -10, 0, 15),
-			Position = UDim2.fromOffset(10, 26),
-			BackgroundTransparency = 1,
-			Text = subText,
-			TextXAlignment = Enum.TextXAlignment.Left,
-			Font = Enum.Font.GothamMedium,
-			TextSize = 9,
-			TextColor3 = TEXT_MUTED,
-			ZIndex = 34,
-		}, card)
-
-		local minusBtn = make("TextButton", {
-			Size = UDim2.fromOffset(32, 32),
-			Position = UDim2.new(1, -118, 0.5, -16),
-			BackgroundColor3 = BG_INPUT,
-			Text = "-",
-			Font = Enum.Font.GothamBlack,
-			TextSize = 16,
-			TextColor3 = TEXT_LIGHT,
-			BorderSizePixel = 0,
-			ZIndex = 34,
-		}, card)
+		make("TextLabel", { Size = UDim2.new(0.56, -10, 0, 17), Position = UDim2.fromOffset(10, 5), BackgroundTransparency = 1, Text = titleText, TextXAlignment = Enum.TextXAlignment.Left, Font = Enum.Font.GothamBold, TextSize = 11, TextColor3 = TEXT_LIGHT, ZIndex = 34 }, card)
+		make("TextLabel", { Size = UDim2.new(0.56, -10, 0, 15), Position = UDim2.fromOffset(10, 26), BackgroundTransparency = 1, Text = subText, TextXAlignment = Enum.TextXAlignment.Left, Font = Enum.Font.GothamMedium, TextSize = 9, TextColor3 = TEXT_MUTED, ZIndex = 34 }, card)
+		local minusBtn = make("TextButton", { Size = UDim2.fromOffset(32, 32), Position = UDim2.new(1, -118, 0.5, -16), BackgroundColor3 = BG_INPUT, Text = "-", Font = Enum.Font.GothamBlack, TextSize = 16, TextColor3 = TEXT_LIGHT, BorderSizePixel = 0, ZIndex = 34 }, card)
 		round(minusBtn, 7)
-
-		local valBox = make("TextBox", {
-			Size = UDim2.fromOffset(42, 32),
-			Position = UDim2.new(1, -80, 0.5, -16),
-			BackgroundColor3 = BG_INPUT,
-			Text = tostring(getVal()),
-			Font = Enum.Font.GothamBlack,
-			TextSize = 13,
-			TextColor3 = RED_GLOW,
-			ClearTextOnFocus = false,
-			BorderSizePixel = 0,
-			ZIndex = 34,
-		}, card)
+		local valBox = make("TextBox", { Size = UDim2.fromOffset(42, 32), Position = UDim2.new(1, -80, 0.5, -16), BackgroundColor3 = BG_INPUT, Text = tostring(getVal()), Font = Enum.Font.GothamBlack, TextSize = 13, TextColor3 = RED_GLOW, ClearTextOnFocus = false, BorderSizePixel = 0, ZIndex = 34 }, card)
 		round(valBox, 7)
-
-		local plusBtn = make("TextButton", {
-			Size = UDim2.fromOffset(32, 32),
-			Position = UDim2.new(1, -36, 0.5, -16),
-			BackgroundColor3 = BG_INPUT,
-			Text = "+",
-			Font = Enum.Font.GothamBlack,
-			TextSize = 16,
-			TextColor3 = TEXT_LIGHT,
-			BorderSizePixel = 0,
-			ZIndex = 34,
-		}, card)
+		local plusBtn = make("TextButton", { Size = UDim2.fromOffset(32, 32), Position = UDim2.new(1, -36, 0.5, -16), BackgroundColor3 = BG_INPUT, Text = "+", Font = Enum.Font.GothamBlack, TextSize = 16, TextColor3 = TEXT_LIGHT, BorderSizePixel = 0, ZIndex = 34 }, card)
 		round(plusBtn, 7)
-
-		local function applyValue(newV)
-			local c = clampRange(newV, minVal, maxVal, getVal())
-			setVal(c)
-			valBox.Text = tostring(c)
+		local function applyValue(newV) local c = clampRange(newV, minVal, maxVal, getVal()) setVal(c) valBox.Text = tostring(c)
 		end
 
-		onTap(minusBtn, function() applyValue(getVal() - 1) end)
-		onTap(plusBtn, function() applyValue(getVal() + 1) end)
-		valBox.FocusLost:Connect(function() applyValue(valBox.Text) end)
+		onTap(minusBtn, function()
+			applyValue(getVal() - 1)
+		end)
+		onTap(plusBtn, function()
+			applyValue(getVal() + 1)
+		end)
+		valBox.FocusLost:Connect(function()
+			applyValue(valBox.Text)
+		end)
 	end
 
 	makeAuraStepperCard(auraPage, 56, "SPEED", "Range: 2 - 15", 2, 15, function() return auraState.orbitalSpeed end, function(v) auraState.orbitalSpeed = v end)
